@@ -704,6 +704,8 @@ class Client extends MatrixApi {
     @Deprecated('Deprecated in favour of identifier.') String? user,
     @Deprecated('Deprecated in favour of identifier.') String? medium,
     @Deprecated('Deprecated in favour of identifier.') String? address,
+    bool waitForFirstSync = true,
+    bool waitUntilLoadCompletedLoaded = true,
     void Function(InitState)? onInitStateChanged,
   }) async {
     if (homeserver == null) {
@@ -754,6 +756,8 @@ class Client extends MatrixApi {
       newHomeserver: homeserver_,
       newDeviceName: initialDeviceDisplayName ?? '',
       newDeviceID: deviceId_,
+      waitForFirstSync: waitForFirstSync,
+      waitUntilLoadCompletedLoaded: waitUntilLoadCompletedLoaded,
       onInitStateChanged: onInitStateChanged,
     );
     return response;

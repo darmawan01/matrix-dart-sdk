@@ -21,7 +21,8 @@ class Api {
   Api({Client? httpClient, this.baseUri, this.bearerToken})
       : httpClient = httpClient ?? Client();
   Never unexpectedResponse(BaseResponse response, Uint8List body) {
-    throw Exception('http error response');
+    throw Exception('Unexpected HTTP response: ${response.statusCode}\n'
+        'Body: ${utf8.decode(body)}');
   }
 
   Never bodySizeExceeded(int expected, int actual) {

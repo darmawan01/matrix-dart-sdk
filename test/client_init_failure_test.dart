@@ -2,7 +2,6 @@ import 'package:matrix/matrix.dart';
 import 'package:matrix/src/utils/client_init_exception.dart';
 import 'package:test/test.dart';
 
-import 'fake_client.dart';
 import 'fake_database.dart';
 
 void main() {
@@ -12,7 +11,7 @@ void main() {
       final database = await getDatabase();
       await database.insertClient(
         'init-failure', 'https://example.org', 'stored-token', null, null,
-        '@user:example.org', 'DEVICE', 'phone', 'stored-batch', null,
+        '@user:example.org', 'DEVICE', 'phone', 'stored-batch', null, null,
       );
       final client = preserve
           ? Client('init-failure', database: database,

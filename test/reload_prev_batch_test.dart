@@ -27,6 +27,7 @@ void main() {
         null,
         null,
         null,
+        null,
       );
       await writer.storePrevBatch('s1');
       reader = await getMatrixSdkDatabase(path: path);
